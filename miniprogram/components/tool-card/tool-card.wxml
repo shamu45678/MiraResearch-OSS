@@ -1,0 +1,14 @@
+<view class="tool-card">
+  <view class="tc-fig">
+    <view class="tc-no">{{tool.no}}</view>
+    <view class="tc-icon">{{tool.icon}}</view>
+  </view>
+  <view class="tc-body">
+    <view class="tc-name h-serif">{{tool.name}}</view>
+    <view class="tc-desc">{{tool.desc}}</view>
+    <view class="tc-tags">
+      <text class="tag" wx:for="{{tool.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+  <view class="tc-arrow">→</view>
+</view>

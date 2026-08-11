@@ -1,0 +1,53 @@
+<view class="page conference-detail-page" wx:if="{{c}}">
+  <view class="top-card">
+    <image class="cover" src="{{coverImage}}" mode="aspectFill" lazy-load="true" binderror="onCoverError" />
+    <view class="top-info">
+      <view class="title">{{c.title}}</view>
+      <view class="tag-row">
+        <text class="chip green">学术会议</text>
+      </view>
+      <view class="meta">
+        <view class="kv"><text class="k">ISBN</text><text class="v">{{c.isbnText}}</text></view>
+        <view class="kv"><text class="k">主办机构</text><text class="v">{{c.organizerText}}</text></view>
+        <view class="kv"><text class="k">出版商</text><text class="v">{{c.publisherText}}</text></view>
+        <view class="kv"><text class="k">会议简称</text><text class="v">{{c.abbrText}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card body-card" wx:if="{{c.eventRows.length}}">
+    <view class="block-title">会议举办详情</view>
+    <view class="thead">
+      <text class="col-ev">年份</text><text class="col-ev">届数</text><text class="col-ev">举办形式</text><text class="col-ev">举办地</text>
+    </view>
+    <view class="trow" wx:for="{{c.eventRows}}" wx:key="year">
+      <text class="t-year col-ev">{{item.year}}</text>
+      <text class="col-ev">{{item.edition}}</text>
+      <text class="col-ev">{{item.form}}</text>
+      <text class="col-ev">{{item.location}}</text>
+    </view>
+  </view>
+
+  <view class="card body-card" wx:if="{{c.isCcf && c.ccfCategory !== '-'}}">
+    <view class="block-title">学科分类详情</view>
+    <view class="category-details">
+      <view class="cat-row">
+        <view class="cat-main">
+          <text class="cat-name">{{c.ccfCategory}}</text>
+          <text class="cat-edition">{{c.catalogEdition}}</text>
+        </view>
+        <view wx:if="{{c.ccfRank !== '-'}}" class="cat-metric">
+          <text>{{c.ccfRank}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actionbar">
+    <view class="act-fav {{faved ? 'on' : ''}}" bindtap="onFav"><view class="ico ico-star ico-sm {{faved ? 'on' : ''}}"></view><text>收藏</text></view>
+    <button class="act-share" open-type="share">分享</button>
+  </view>
+  <view class="action-spacer"></view>
+</view>
+
+<view wx:else class="empty">{{loadError || '加载中...'}}</view>

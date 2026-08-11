@@ -1,0 +1,10 @@
+{
+  "name": "userData",
+  "version": "1.0.0",
+  "description": "MiraResearch 用户数据服务（收藏/历史/个人资料，openid 主键）",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "8.21.0",
+    "wx-server-sdk": "4.0.2"
+  }
+}

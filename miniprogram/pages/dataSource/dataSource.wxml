@@ -1,0 +1,18 @@
+<view class="page data-page">
+  <view class="source-card" wx:for="{{sources}}" wx:key="title">
+    <view class="source-icon {{item.icon}}-wrap">
+      <view class="ico {{item.icon}} ico-lg"></view>
+    </view>
+    <view class="source-main">
+      <view class="source-title">{{item.title}}</view>
+      <view class="source-line"><text class="lbl">来源</text>{{item.source}}</view>
+      <view class="source-line"><text class="lbl">说明</text>{{item.desc}}</view>
+      <view class="source-update">更新时间 · {{item.updated}}</view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <view class="dis-title">说明与免责声明</view>
+    <view class="dis-text">本页期刊指标及会议目录经过整理，仅供科研辅助参考，不代表某篇论文已被数据库收录。如需发表、投稿或正式引用，请回到 Web of Science、JCR、Engineering Village、CCF 官方目录、期刊或会议官网进行最终确认。</view>
+  </view>
+</view>

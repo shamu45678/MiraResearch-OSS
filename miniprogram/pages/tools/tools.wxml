@@ -1,0 +1,44 @@
+<view class="tools-shell">
+  <image class="tools-bg" src="/images/ui/bg-main.jpg" mode="aspectFill" />
+
+  <view class="tools-body">
+    <view class="section-title tools-section-title">核心工具</view>
+
+    <view
+      class="core-card core-card-{{item.id}}"
+      wx:for="{{mainTools}}"
+      wx:key="id"
+      bindtap="openTool"
+      data-item="{{item}}"
+      hover-class="tap-soft"
+    >
+      <view class="core-copy">
+        <view class="core-title">{{item.name}}</view>
+        <view class="core-desc">{{item.displayDesc}}</view>
+        <view class="core-action">
+          <text>{{item.actionText}}</text>
+          <text class="core-action-arrow">›</text>
+        </view>
+      </view>
+      <image class="core-ill" src="{{item.image}}" mode="aspectFit" />
+    </view>
+
+    <view class="section-title service-title">常用服务</view>
+    <view class="service-list">
+      <view
+        class="service-card {{index % 2 ? 'service-card-right' : ''}} {{index > 1 ? 'service-card-lower' : ''}}"
+        wx:for="{{commonTools}}"
+        wx:key="id"
+        bindtap="openTool"
+        data-item="{{item}}"
+        hover-class="tap-soft"
+      >
+        <view class="service-copy">
+          <view class="service-name">{{item.title}}</view>
+          <view class="service-desc">{{item.desc}}</view>
+        </view>
+        <text class="service-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

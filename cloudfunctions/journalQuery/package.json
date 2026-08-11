@@ -1,0 +1,10 @@
+{
+  "name": "journalQuery",
+  "version": "1.0.0",
+  "description": "MiraResearch 期刊分级查询服务（ISSN 精确 + 刊名模糊）",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "8.21.0",
+    "wx-server-sdk": "4.0.2"
+  }
+}

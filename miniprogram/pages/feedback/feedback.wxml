@@ -1,0 +1,59 @@
+<view class="page feedback-page">
+  <view class="card">
+    <view class="field-label">反馈类型</view>
+    <view class="type-grid">
+      <view
+        class="type-item {{categoryIndex === index ? 'on' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="label"
+        data-index="{{index}}"
+        bindtap="selectCategory"
+      >
+        <view class="ico {{item.icon}}"></view>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">请描述你的问题或建议 <text class="req">*</text></view>
+    <textarea
+      class="textarea"
+      placeholder="例如：某个期刊信息不准确、引用格式不符合目标期刊要求、希望新增某个功能..."
+      placeholder-class="ph"
+      maxlength="1000"
+      value="{{content}}"
+      bindinput="onContent"
+    />
+    <view class="counter">{{content.length}}/1000</view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">联系方式 <text class="opt">（选填）</text></view>
+    <input class="input" placeholder="邮箱或微信号，便于后续与你联系" placeholder-class="ph" value="{{contact}}" bindinput="onContact" />
+  </view>
+
+  <view class="card">
+    <view class="field-label">上传截图 <text class="opt">（选填）</text></view>
+    <view class="thumbs" wx:if="{{files.length}}">
+      <view class="thumb" wx:for="{{files}}" wx:key="*this" data-url="{{item}}" bindtap="previewFile">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="thumb-del" data-index="{{index}}" catchtap="removeFile">×</view>
+      </view>
+    </view>
+    <view class="upload-box" wx:if="{{canUploadMore}}" bindtap="chooseFile" hover-class="tap-soft">
+      <view class="ico ico-upload ico-lg"></view>
+      <view class="upload-text">点击上传截图</view>
+      <view class="upload-hint">支持 JPG、PNG，单张不超过 10MB</view>
+    </view>
+  </view>
+
+  <button class="btn-primary submit" bindtap="submit">提交反馈</button>
+
+  <view class="tip">
+    <view class="tip-title">温馨提示</view>
+    <view class="tip-text">提交后我们会在 1-3 个工作日内处理，常见问题可先查看「使用说明」。我们会严格保护你的个人信息与反馈内容。</view>
+  </view>
+</view>
+
+<privacy-popup id="privacy" />

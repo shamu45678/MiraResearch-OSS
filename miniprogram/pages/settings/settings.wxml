@@ -1,0 +1,35 @@
+<view class="page settings-page">
+  <view class="group">
+    <view class="s-item" bindtap="openAccount" hover-class="tap-soft">
+      <view class="s-left"><view class="ico ico-account"></view><text class="s-label">账号与绑定</text></view>
+      <view class="ico ico-chevron"></view>
+    </view>
+    <picker class="style-row" mode="selector" range="{{styleNames}}" value="{{styleIndex}}" bindchange="onStyleChange">
+      <view class="s-item">
+        <view class="s-left"><view class="ico ico-quote"></view><text class="s-label">默认引用格式</text></view>
+        <view class="s-right"><text class="s-value">{{defaultStyleName}}</text><view class="ico ico-chevron"></view></view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="group">
+    <view class="s-item" data-type="agreement" bindtap="openLegal" hover-class="tap-soft">
+      <view class="s-left"><view class="ico ico-lock"></view><text class="s-label">用户服务协议</text></view>
+      <view class="ico ico-chevron"></view>
+    </view>
+    <view class="s-item" data-type="privacy" bindtap="openLegal" hover-class="tap-soft">
+      <view class="s-left"><view class="ico ico-lock"></view><text class="s-label">隐私政策</text></view>
+      <view class="ico ico-chevron"></view>
+    </view>
+    <view class="s-item" bindtap="clearCache" hover-class="tap-soft">
+      <view class="s-left"><view class="ico ico-clean"></view><text class="s-label">清除缓存</text></view>
+      <view class="s-right"><text class="s-value">{{cacheSize}}</text><view class="ico ico-chevron"></view></view>
+    </view>
+    <view class="s-item" bindtap="openAbout" hover-class="tap-soft">
+      <view class="s-left"><view class="ico ico-about"></view><text class="s-label">关于版本</text></view>
+      <view class="s-right"><text class="s-value">v1.2.0</text><view class="ico ico-chevron"></view></view>
+    </view>
+  </view>
+
+  <view class="logout" bindtap="logout" hover-class="tap-soft">退出登录</view>
+</view>

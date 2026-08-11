@@ -1,0 +1,29 @@
+<view class="pp-mask" wx:if="{{show}}" catchtap="noop" catchtouchmove="noop">
+  <view class="pp-card">
+    <view class="pp-title">用户隐私提示</view>
+    <view class="pp-body">
+      <text>继续{{reasonText}}前，请阅读并同意</text>
+      <text class="pp-link" data-type="agreement" catchtap="openLegal">《用户服务协议》</text>
+      <text>与</text>
+      <text class="pp-link" data-type="privacy" catchtap="openLegal">《隐私政策》</text>
+      <text>。我们将按政策说明收集与使用必要信息，仅用于实现相应功能，不会向第三方出售你的个人信息。</text>
+    </view>
+    <view class="pp-actions">
+      <button class="pp-btn pp-reject" catchtap="onDisagree" hover-class="none">不同意</button>
+      <button
+        wx:if="{{mode === 'manual'}}"
+        class="pp-btn pp-agree"
+        bindtap="onManualAgree"
+        hover-class="none"
+      >同意并继续</button>
+      <button
+        wx:else
+        id="agree-btn"
+        class="pp-btn pp-agree"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="onAgree"
+        hover-class="none"
+      >同意并继续</button>
+    </view>
+  </view>
+</view>

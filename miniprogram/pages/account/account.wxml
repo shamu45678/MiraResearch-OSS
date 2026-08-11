@@ -1,0 +1,49 @@
+<view class="page account-page">
+  <view wx:if="{{loggedOut}}" class="empty">
+    <view>未登录</view>
+    <view class="btn-ghost empty-btn" bindtap="goLogin">去登录</view>
+  </view>
+
+  <block wx:else>
+    <view class="group">
+      <button class="a-item" open-type="chooseAvatar" bindtap="markAvatarPrivacyReason" bindchooseavatar="onChooseAvatar" hover-class="none">
+        <text class="a-label">头像</text>
+        <view class="a-right">
+          <image class="a-avatar" src="{{profile.avatarUrl || '/images/ui/avatar-placeholder.png'}}" mode="aspectFill" />
+          <view class="ico ico-chevron"></view>
+        </view>
+      </button>
+      <view class="a-item" bindtap="focusNickname" hover-class="tap-soft">
+        <text class="a-label">用户名</text>
+        <view class="a-right">
+          <input
+            class="a-input"
+            type="nickname"
+            value="{{nicknameDraft}}"
+            focus="{{nicknameFocused}}"
+            placeholder="请输入用户名"
+            placeholder-class="a-ph"
+            confirm-type="done"
+            bindfocus="onNicknameFocus"
+            bindinput="onNicknameInput"
+            bindblur="onNickname"
+            bindconfirm="onNickname"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="group">
+      <view class="a-item" bindtap="copyUserNo" hover-class="tap-soft">
+        <text class="a-label">用户号</text>
+        <view class="a-right"><text class="a-value">{{userNo}}</text><text class="a-copy">复制</text></view>
+      </view>
+      <view class="a-item">
+        <text class="a-label">微信绑定</text>
+        <view class="a-right"><view class="ico ico-check ico-sm"></view><text class="a-bind">已绑定</text></view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<privacy-popup id="privacy" />

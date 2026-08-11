@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tools/tools",
+    "pages/citation/citation",
+    "pages/journal/journal",
+    "pages/journalDetail/journalDetail",
+    "pages/conferenceDetail/conferenceDetail",
+    "pages/favorites/favorites",
+    "pages/history/history",
+    "pages/dataSource/dataSource",
+    "pages/guide/guide",
+    "pages/settings/settings",
+    "pages/feedback/feedback",
+    "pages/profile/profile",
+    "pages/legal/legal",
+    "pages/account/account"
+  ],
+  "__usePrivacyCheck__": true,
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#eef6ff",
+    "navigationBarTitleText": "MiraResearch",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f9ff"
+  },
+  "tabBar": {
+    "color": "#7c879e",
+    "selectedColor": "#1f76ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-a.png"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "工具",
+        "iconPath": "images/tab/tools.png",
+        "selectedIconPath": "images/tab/tools-a.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "images/tab/star.png",
+        "selectedIconPath": "images/tab/star-a.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/me.png",
+        "selectedIconPath": "images/tab/me-a.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

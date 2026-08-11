@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "privacy-popup": "/components/privacy-popup/privacy-popup"
+  },
+  "navigationBarBackgroundColor": "#f7faff",
+  "navigationBarTitleText": "账号与绑定"
+}

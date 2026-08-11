@@ -1,0 +1,18 @@
+{
+  "name": "citationEngine",
+  "version": "1.0.0",
+  "description": "MiraResearch 引用生成引擎（Citation.js / citeproc-js，多 CSL 样式）",
+  "main": "index.js",
+  "scripts": {
+    "smoke": "node smoke-test.js"
+  },
+  "dependencies": {
+    "@citation-js/core": "^0.7.0",
+    "@citation-js/plugin-bibtex": "^0.7.0",
+    "@citation-js/plugin-csl": "^0.7.0",
+    "@citation-js/plugin-doi": "^0.7.0",
+    "@citation-js/plugin-ris": "^0.7.0",
+    "ws": "8.21.0",
+    "wx-server-sdk": "4.0.2"
+  }
+}

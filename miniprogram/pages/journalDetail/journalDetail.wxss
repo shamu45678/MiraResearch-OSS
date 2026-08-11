@@ -1,0 +1,299 @@
+.detail-page {
+  background: #f7faff;
+}
+
+.top-card {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+  padding: 26rpx;
+  border: 1rpx solid #e3ebf7;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.cover {
+  width: 150rpx;
+  height: 200rpx;
+  flex: 0 0 auto;
+  border-radius: 14rpx;
+  background: #07142f;
+  box-shadow: 0 12rpx 28rpx rgba(22, 58, 108, 0.16);
+}
+
+.top-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.title {
+  color: var(--ink);
+  font-size: 36rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.abbr {
+  margin-top: 4rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.tag-row .chip {
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag-row .chip.purple-light {
+  background: #f3eefe;
+  color: #7b57c5;
+}
+
+.tag-row .chip.purple {
+  background: #eadfff;
+  color: #6338b6;
+}
+
+.tag-row .chip.purple-deep {
+  background: #ded0ff;
+  color: #4f238f;
+}
+
+.tag-row .chip.purple-deeper {
+  background: #d2c0fb;
+  color: #41197e;
+}
+
+.tag-row .chip.purple-deepest {
+  background: #c6b0f8;
+  color: #331263;
+}
+
+.meta {
+  margin-top: 12rpx;
+}
+
+.kv {
+  display: flex;
+  padding: 5rpx 0;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.k {
+  width: 116rpx;
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.v {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.body-card {
+  padding-top: 6rpx;
+}
+
+.block-title {
+  margin-top: 22rpx;
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.thead,
+.trow {
+  display: flex;
+  align-items: center;
+}
+
+.thead {
+  margin-top: 18rpx;
+  padding: 14rpx 0;
+  border-radius: 12rpx;
+  background: #f5f7fb;
+  color: var(--muted);
+  text-align: center;
+  font-size: 22rpx;
+}
+
+.thead text,
+.trow text {
+  min-width: 0;
+}
+
+.col-year,
+.col-if,
+.col-q {
+  flex: 1;
+}
+
+.trow {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  color: var(--ink);
+  text-align: center;
+  font-size: 24rpx;
+}
+
+.t-year {
+  color: var(--muted);
+}
+
+.t-if {
+  font-weight: 700;
+}
+
+.category-details {
+  margin-top: 26rpx;
+}
+
+.block-title.sub {
+  margin-top: 0;
+}
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.cat-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-name {
+  display: block;
+  color: var(--ink);
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cat-edition {
+  display: inline-block;
+  margin-top: 8rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: #eef5ff;
+  color: var(--primary);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.cat-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 116rpx;
+  margin-left: 18rpx;
+  color: var(--ink);
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.cat-metric text + text {
+  color: var(--muted);
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.foot-note {
+  margin-top: 22rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+  line-height: 1.7;
+}
+
+.kv2 {
+  display: flex;
+  padding: 18rpx 0;
+  border-top: 1rpx solid var(--line);
+  font-size: 25rpx;
+}
+
+.kv2:first-child {
+  border-top: none;
+}
+
+.k2 {
+  width: 180rpx;
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.v2 {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.actionbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--line);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.act-fav,
+.act-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.act-fav {
+  flex: 1;
+  border: 1rpx solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+}
+
+.act-fav.on {
+  border-color: #cfe0ff;
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.act-fav .ico {
+  margin-right: 8rpx;
+}
+
+.act-share {
+  flex: 1.35;
+  margin-left: 20rpx;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.action-spacer {
+  height: 138rpx;
+}

@@ -1,0 +1,67 @@
+.tool-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1rpx solid var(--line);
+  border-radius: var(--r);
+  padding: 28rpx 26rpx;
+  margin-bottom: 22rpx;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.tool-card:active {
+  transform: translateY(2rpx);
+  box-shadow: var(--shadow);
+}
+
+/* 左侧：图标 + 角标编号 */
+.tc-fig { position: relative; margin-right: 26rpx; flex-shrink: 0; }
+.tc-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 22rpx;
+  background: var(--pine-tint);
+  border: 1rpx solid #d3e3da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46rpx;
+}
+.tc-no {
+  position: absolute;
+  top: -12rpx;
+  left: -12rpx;
+  min-width: 40rpx;
+  height: 40rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  border-radius: 12rpx;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 正文 */
+.tc-body { flex: 1; min-width: 0; }
+.tc-name { font-size: 34rpx; color: var(--ink); }
+.tc-desc {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+  line-height: 1.55;
+}
+.tc-tags { margin-top: 8rpx; }
+
+.tc-arrow {
+  margin-left: 16rpx;
+  flex-shrink: 0;
+  color: var(--pine);
+  font-size: 36rpx;
+  font-family: var(--serif);
+}

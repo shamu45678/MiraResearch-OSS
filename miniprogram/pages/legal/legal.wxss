@@ -1,0 +1,39 @@
+.legal-card {
+  padding: 32rpx 28rpx 36rpx;
+}
+
+.legal-title {
+  color: var(--ink);
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.legal-updated {
+  margin-top: 10rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+}
+
+.legal-intro {
+  margin-top: 24rpx;
+  color: var(--ink-soft);
+  font-size: 27rpx;
+  line-height: 1.7;
+}
+
+.legal-sec {
+  margin-top: 30rpx;
+}
+
+.legal-h {
+  color: var(--ink);
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.legal-p {
+  margin-top: 10rpx;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+  line-height: 1.75;
+}

@@ -1,0 +1,102 @@
+<view class="home-shell">
+  <image class="pbg" src="/images/ui/bg-main.jpg" mode="aspectFill" />
+  <view class="home-hero">
+    <view class="brand">
+      <text class="brand-blue">Mira</text><text>Research</text>
+    </view>
+    <view class="hero-sub">科研辅助，高效助力研究与学术写作</view>
+
+    <view class="search-card">
+      <image class="search-icon" src="/images/ui/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="输入期刊/会议名称"
+        placeholder-class="search-placeholder"
+        value="{{kw}}"
+        confirm-type="search"
+        bindinput="onKw"
+        bindconfirm="goSearch"
+      />
+      <view class="search-action" bindtap="goSearch">搜索</view>
+    </view>
+  </view>
+
+  <view class="home-body">
+    <view class="feature-list">
+      <view
+        class="feature-card feature-card-{{index}}"
+        wx:for="{{tools}}"
+        wx:key="id"
+        bindtap="onTapTool"
+        data-path="{{item.path}}"
+        hover-class="tap-soft"
+      >
+        <view class="feature-copy">
+          <view class="feature-title">{{item.name}}</view>
+          <view class="feature-desc">{{item.desc}}</view>
+        </view>
+        <image class="feature-ill" src="{{item.image}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="panel tools-panel">
+      <view class="section-title">我的工具</view>
+      <view class="tool-list">
+        <view
+          class="tool-chip {{index ? 'tool-chip-spaced' : ''}}"
+          wx:for="{{shortcuts}}"
+          wx:key="id"
+          bindtap="onGrid"
+          data-id="{{item.id}}"
+          hover-class="tap-soft"
+        >
+          <view class="tool-title">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="flow-banner" bindtap="onFlow" hover-class="tap-soft">
+      <view class="flow-copy">
+        <view class="flow-title">简化科研流程</view>
+        <view class="flow-desc">让研究与写作更高效</view>
+        <view class="flow-link">了解更多 <text class="arrow">›</text></view>
+      </view>
+      <image class="flow-ill" src="{{flowImage}}" mode="aspectFit" />
+    </view>
+
+    <view class="panel recent-panel">
+      <view class="section-row">
+        <view class="section-title">最近使用</view>
+        <view class="section-more" bindtap="goHistory">全部 <text class="arrow muted-arrow">›</text></view>
+      </view>
+
+      <block wx:if="{{recent.length}}">
+        <view
+          class="recent-row"
+          wx:for="{{recent}}"
+          wx:key="_id"
+          bindtap="onRecent"
+          data-item="{{item}}"
+          hover-class="tap-soft"
+        >
+          <view class="recent-mark {{item.kind}}"></view>
+          <view class="recent-main">
+            <view class="recent-title">{{item.mainText}}</view>
+            <view class="recent-summary">{{item.subText}}</view>
+          </view>
+          <text class="recent-go">›</text>
+        </view>
+      </block>
+
+      <view wx:else class="empty-box">
+        <image class="empty-icon" src="/images/ui/empty-doc.png" mode="aspectFit" />
+        <view class="empty-copy">
+          <view class="empty-title">暂无记录</view>
+          <view class="empty-desc">你还没有使用任何功能</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<privacy-popup id="privacy" />

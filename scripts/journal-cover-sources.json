@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-07-01",
+  "notes": [
+    "Sources are used only to prepare small journal detail thumbnails for the mini-program.",
+    "Verify reuse permission before public or commercial distribution.",
+    "cover_role=current_issue_cover means the image was found as a current issue cover; journal_cover_cache and publisher_icon_placeholder are visible fallbacks when publisher pages did not expose a stable downloadable cover."
+  ],
+  "covers": [
+    {
+      "issn": "0036-8075",
+      "title": "Science",
+      "cover_role": "current_issue_cover",
+      "page_url": "https://www.sciencemagazinedigital.org/sciencemagazine/25_june_2026",
+      "image_url": "https://images-cdn.dashdigital.com/sciencemagazine/25_june_2026/data/imgpages/mobile_tn3/0001_dolhzr.png",
+      "source_note": "Science Magazine digital issue page, June 25, 2026."
+    },
+    {
+      "issn": "0092-8674",
+      "title": "Cell",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://www.cell.com/cell/home",
+      "image_url": "https://ars.els-cdn.com/content/image/X00928674.jpg",
+      "source_note": "Elsevier static journal cover image by print ISSN."
+    },
+    {
+      "issn": "0140-6736",
+      "title": "The Lancet",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://www.thelancet.com/journals/lancet/home",
+      "image_url": "https://ars.els-cdn.com/content/image/X01406736.jpg",
+      "source_note": "Elsevier static journal cover image by print ISSN."
+    },
+    {
+      "issn": "0027-8424",
+      "title": "Proceedings of the National Academy of Sciences",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://www.pnas.org/toc/pnas/123/26",
+      "image_url": "http://www.bio-review.com/wp-content/uploads/2023/08/PNAS.png",
+      "source_note": "PNAS public journal-level image fallback; direct PNAS issue cover page returned Cloudflare challenge from this machine."
+    },
+    {
+      "issn": "0162-8828",
+      "title": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "cover_role": "publisher_icon_placeholder",
+      "page_url": "https://www.computer.org/csdl/journal/tp",
+      "image_url": "https://ieeecs-media.computer.org/wp-media/2018/04/27230619/cropped-cs-favicon-512x512-32x32.png",
+      "source_note": "IEEE Computer Society public icon fallback; public catalogs found no stable journal cover image."
+    },
+    {
+      "issn": "0002-7863",
+      "title": "Journal of the American Chemical Society",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://pubs.acs.org/toc/jacsat/current",
+      "image_url": "https://img.medsci.cn/images/journal/cover/2021/ken_202109271315505000.jpg",
+      "source_note": "MedSci journal cover cache used because ACS pages returned Cloudflare challenge from this machine."
+    },
+    {
+      "issn": "2095-5138",
+      "title": "National Science Review",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://academic.oup.com/nsr/issue/13/13",
+      "image_url": "https://img.medsci.cn/images/journal/cover/2021/dpE_202109271316082310.jpg",
+      "source_note": "MedSci journal cover cache used because Oxford Academic pages returned Cloudflare challenge from this machine."
+    },
+    {
+      "issn": "1932-6203",
+      "title": "PLOS ONE",
+      "cover_role": "journal_home_hero",
+      "page_url": "https://journals.plos.org/plosone/",
+      "image_url": "https://journals.plos.org/plosone/indirect/9faca6beb713b9658863800ce37d43be6ab548075e78db3ff05f128de306b7cd",
+      "source_note": "PLOS ONE public home hero image."
+    },
+    {
+      "issn": "1367-4803",
+      "title": "Bioinformatics",
+      "cover_role": "journal_cover_cache",
+      "page_url": "https://academic.oup.com/bioinformatics/issue/42/6",
+      "image_url": "https://img.medsci.cn/images/journal/cover/2021/qdS_202109271314300340.jpg",
+      "source_note": "MedSci journal cover cache used because Oxford Academic pages returned Cloudflare challenge from this machine."
+    }
+  ]
+}

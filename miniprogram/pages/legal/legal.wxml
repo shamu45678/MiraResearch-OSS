@@ -1,0 +1,12 @@
+<view class="page legal-page" wx:if="{{doc}}">
+  <view class="card legal-card">
+    <view class="legal-title">{{doc.title}}</view>
+    <view class="legal-updated">更新日期：{{doc.updated}}</view>
+    <view class="legal-intro">{{doc.intro}}</view>
+
+    <view class="legal-sec" wx:for="{{doc.sections}}" wx:key="h">
+      <view class="legal-h">{{item.h}}</view>
+      <view class="legal-p">{{item.p}}</view>
+    </view>
+  </view>
+</view>

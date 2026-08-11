@@ -1,0 +1,43 @@
+# 依赖（云函数 node_modules 由部署时自动安装，不入库）
+node_modules/
+cloudfunctions/**/node_modules/
+miniprogram_npm/
+coverage/
+.nyc_output/
+
+# 微信开发者工具私有配置（含本地 AppID 等，不入库）
+project.private.config.json
+.idea/
+.vscode/
+.planning/
+
+# 本机 AI 会话工作账本（Claude / Codex 共用，不入库）
+/task_plan.md
+/findings.md
+/progress.md
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+
+# 本地浏览器 MCP 调试产物（console/page 日志）
+.playwright-mcp/
+
+# 本地构建产物（由部署或打包流程重建）
+web/dist/
+desktop/.web-archive.tar
+
+# 期刊导入脚本生成的产物（由 scripts/import-journals.js 生成）
+scripts/out/
+cloudfunctions/journalQuery/seedData.js.bak
+
+# 仅供本机使用的授权数据，不进入公开仓库
+web/data/journals.local.js
+miniprogram/envList.local.js

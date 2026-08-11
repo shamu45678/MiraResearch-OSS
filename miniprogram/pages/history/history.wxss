@@ -1,0 +1,602 @@
+.history-page {
+  background: #f7faff;
+}
+
+.empty-btn {
+  width: 220rpx;
+  margin: 26rpx auto 0;
+}
+
+/* 管理模式：底部操作栏留白，避免遮挡末条 */
+.history-page.managing {
+  padding-bottom: 120rpx;
+}
+
+/* —— 分段标签：透明行，选中为浅蓝胶囊 —— */
+.seg {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.seg-item {
+  display: flex;
+  align-items: center;
+  margin-right: 12rpx;
+  padding: 12rpx 22rpx;
+  border-radius: 16rpx;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.seg-item.active {
+  background: #e7f0ff;
+  color: var(--primary);
+}
+
+.seg-count {
+  margin-left: 8rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.seg-item.active .seg-count {
+  color: var(--primary);
+}
+
+/* —— 排序 / 管理 —— */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2rpx 6rpx 16rpx;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.sort .ico {
+  margin-left: 4rpx;
+}
+
+/* 升序时箭头翻转，与降序区分 */
+.sort .rot {
+  transform: rotate(180deg);
+}
+
+.manage {
+  color: var(--primary);
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+/* —— 历史卡片 —— */
+.hist-card {
+  margin-bottom: 18rpx;
+  padding: 22rpx 24rpx 24rpx;
+  border: 1rpx solid #e4eaf5;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.hist-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 38rpx;
+  padding: 0 16rpx;
+  border-radius: 10rpx;
+  background: #eef2f8;
+  color: #5a6b86;
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.hist-more {
+  padding: 6rpx;
+}
+
+.hist-body {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+}
+
+.hist-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hist-title {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 30rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hist-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.meta-div {
+  margin: 0 12rpx;
+  color: #d4dae6;
+}
+
+/* —— 右侧描边按钮 —— */
+.redo {
+  flex: 0 0 auto;
+  margin-left: 18rpx;
+  padding: 14rpx 24rpx;
+  border: 1rpx solid #c9ddff;
+  border-radius: 12rpx;
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* —— 列表底部 —— */
+.list-end {
+  margin: 18rpx 0 8rpx;
+  color: var(--muted);
+  text-align: center;
+  font-size: 22rpx;
+}
+
+/* —— 管理模式：勾选框 / 选中卡片 / 底部操作栏 —— */
+.hist-card.sel {
+  border-color: var(--primary);
+  background: #f3f8ff;
+}
+
+.history-card {
+  position: relative;
+}
+
+.history-card.sel {
+  border: 1rpx solid var(--primary);
+  background: #f3f8ff;
+}
+
+.history-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.history-card-head .check {
+  margin-right: 14rpx;
+}
+
+.history-card-head .kind-tag {
+  margin-right: auto;
+}
+
+.kind-tag.conference {
+  background: #eef2f8;
+  color: #5a6b86;
+}
+
+/* —— 期刊卡片：主体与期刊收藏页保持一致 —— */
+.journal-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx 26rpx 22rpx;
+  border: 1rpx solid #e4eaf5;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.jcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.journal-title {
+  flex: 1;
+  min-width: 0;
+  margin-right: 20rpx;
+  color: var(--ink);
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.tag-row .chip {
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.subject-chip {
+  max-width: 100%;
+  min-height: 48rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+  background: #fff4e5;
+  color: #9a5a12;
+  line-height: 1.35;
+  text-align: left;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.subject-chip.subject-jcr {
+  background: #fff4e5;
+  color: #9a5a12;
+}
+
+.subject-chip.subject-pku {
+  background: #ffe2bc;
+  color: #8a4300;
+}
+
+.subject-chip.subject-cssci {
+  background: #ffc982;
+  color: #723200;
+}
+
+.journal-meta {
+  display: flex;
+  margin-top: 18rpx;
+  color: #536178;
+  font-size: 23rpx;
+}
+
+.journal-meta view {
+  flex: 1;
+  min-width: 0;
+}
+
+.journal-meta view + view {
+  margin-left: 16rpx;
+}
+
+.meta-k {
+  margin-right: 10rpx;
+  color: var(--muted);
+}
+
+.metric-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.metric-chip {
+  margin-right: 14rpx;
+  margin-bottom: 8rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 9rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.metric-chip.orange {
+  background: var(--orange-tint);
+  color: var(--orange);
+}
+
+.metric-chip.blue {
+  background: #eaf3ff;
+  color: var(--primary);
+}
+
+.metric-chip.gray {
+  background: #eef1f6;
+  color: #6a7689;
+}
+
+.metric-chip.ccf-rank {
+  background: #fff4c2;
+  color: #8a6500;
+}
+
+.conference-meta view {
+  line-height: 1.45;
+  word-break: break-word;
+  text-align: left;
+}
+
+.metric-chip.purple-light {
+  background: #f3eefe;
+  color: #7b57c5;
+}
+
+.metric-chip.purple {
+  background: #eadfff;
+  color: #6338b6;
+}
+
+.metric-chip.purple-deep {
+  background: #ded0ff;
+  color: #4f238f;
+}
+
+.metric-chip.purple-deeper {
+  background: #d2c0fb;
+  color: #41197e;
+}
+
+.metric-chip.purple-deepest {
+  background: #c6b0f8;
+  color: #331263;
+}
+
+/* —— 与收藏页一致的文献卡片 —— */
+.ccard {
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ccard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.ctitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.cauthors {
+  display: block;
+  margin-top: 16rpx;
+  color: var(--muted);
+  font-size: 26rpx;
+}
+
+.ctags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.ctag {
+  margin-right: 14rpx;
+  margin-bottom: 6rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 9rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.ctag.blue {
+  background: #eaf3ff;
+  color: var(--primary);
+}
+
+.ctag.green {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.ctag.orange {
+  background: var(--orange-tint);
+  color: var(--orange);
+}
+
+.ctag.purple-light {
+  background: #f3eefe;
+  color: #7b57c5;
+}
+
+.ctag.purple {
+  background: #eadfff;
+  color: #6338b6;
+}
+
+.ctag.purple-deep {
+  background: #ded0ff;
+  color: #4f238f;
+}
+
+.ctag.purple-deeper {
+  background: #d2c0fb;
+  color: #41197e;
+}
+
+.ctag.purple-deepest {
+  background: #c6b0f8;
+  color: #331263;
+}
+
+.ctag.plain {
+  background: #f1f4f9;
+  color: #657188;
+}
+
+.ctag.muted {
+  background: #f5f7fb;
+  color: #9aa5b8;
+}
+
+.venue-card {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #e1e9f7;
+  border-radius: 14rpx;
+  background: #f7fbff;
+}
+
+.venue-card.linked {
+  border-color: #cfe0ff;
+  background: linear-gradient(180deg, #f7fbff 0%, #f1f7ff 100%);
+}
+
+.venue-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.venue-kind {
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 8rpx;
+  background: #ffffff;
+  color: #61718b;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.venue-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cdoi {
+  margin-top: 10rpx;
+  color: var(--ink-soft);
+  font-size: 25rpx;
+  word-break: break-all;
+}
+
+.cdoi-label {
+  color: var(--ink-soft);
+}
+
+.csum {
+  margin-top: 16rpx;
+  color: #56647a;
+  font-size: 25rpx;
+  line-height: 1.62;
+  word-break: break-word;
+}
+
+.jcard-foot,
+.ccard-foot {
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.history-foot {
+  margin-top: 24rpx;
+}
+
+.cfav-time {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.check {
+  flex: 0 0 auto;
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 18rpx;
+  border: 2rpx solid #c9d4e6;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.check.on {
+  position: relative;
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.check.on::after {
+  content: '';
+  position: absolute;
+  left: 12rpx;
+  top: 6rpx;
+  width: 8rpx;
+  height: 16rpx;
+  border: solid #ffffff;
+  border-width: 0 3rpx 3rpx 0;
+  transform: rotate(45deg);
+}
+
+.manage-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 28rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #e4eaf5;
+  background: #ffffff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 78, 161, 0.06);
+}
+
+.mb-all {
+  color: var(--primary);
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.mb-actions {
+  display: flex;
+  align-items: center;
+}
+
+.mb-clear {
+  margin-right: 18rpx;
+  padding: 14rpx 26rpx;
+  border: 1rpx solid #e4eaf5;
+  border-radius: 12rpx;
+  color: var(--muted);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.mb-del {
+  padding: 14rpx 30rpx;
+  border-radius: 12rpx;
+  background: #e64545;
+  color: #ffffff;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.mb-del.disabled {
+  background: #f0b9b9;
+}

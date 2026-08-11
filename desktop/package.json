@@ -1,0 +1,91 @@
+{
+  "name": "miraresearch-desktop",
+  "version": "1.2.0",
+  "private": true,
+  "description": "MiraResearch 桌面版（对 web/ 静态网页版的 Electron 封装，含参考文献生成、期刊分级查询）",
+  "author": {
+    "name": "Zhou Bin"
+  },
+  "homepage": "https://github.com/shamu45678/MiraResearch-OSS",
+  "main": "main.js",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.js",
+    "start": "npm run prepare:web -- HEAD && electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -mwl"
+  },
+  "build": {
+    "appId": "com.miraresearch.desktop",
+    "productName": "MiraResearch",
+    "copyright": "Copyright (c) 2026 shamu45678",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "MiraResearch-Setup-${version}-win-${arch}.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.education",
+      "artifactName": "MiraResearch-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "MiraResearch-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Education",
+      "artifactName": "MiraResearch-${version}-linux-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

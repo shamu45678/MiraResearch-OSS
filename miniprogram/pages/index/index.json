@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "privacy-popup": "/components/privacy-popup/privacy-popup"
+  },
+  "navigationStyle": "custom",
+  "navigationBarBackgroundColor": "#eef6ff",
+  "navigationBarTitleText": ""
+}

@@ -1,0 +1,131 @@
+<view class="page journal-page">
+  <view class="top-switch">
+    <view class="history-link" bindtap="goHistory" hover-class="tap-soft">
+      <text>历史</text>
+      <text class="history-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="query-panel">
+    <view class="search-line">
+      <image class="search-icon" src="/images/ui/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="输入期刊/会议名称"
+        placeholder-class="ph"
+        value="{{keyword}}"
+        bindinput="onKeyword"
+        confirm-type="search"
+        bindconfirm="search"
+      />
+      <view class="search-btn" bindtap="search">搜索</view>
+    </view>
+    <view class="catalog-switch" role="tablist">
+      <view
+        wx:for="{{recordTypes}}"
+        wx:key="id"
+        class="catalog-tab {{recordType===item.id?'on':''}}"
+        data-id="{{item.id}}"
+        bindtap="onRecordTypeChange"
+      >{{item.label}}</view>
+    </view>
+    <view class="filters" wx:if="{{hasResult && recordType==='journal'}}">
+      <view class="filter {{openPanel==='subject'?'active':''}} {{subjectLabel!=='学科领域'?'on':''}}" data-p="subject" bindtap="onTogglePanel">{{subjectLabel}} <text>⌄</text></view>
+      <view class="filter {{openPanel==='quartile'?'active':''}} {{quartileLabel!=='期刊分区'?'on':''}}" data-p="quartile" bindtap="onTogglePanel">{{quartileLabel}} <text>⌄</text></view>
+      <view class="filter {{openPanel==='oa'?'active':''}} {{oaLabel!=='开放获取'?'on':''}}" data-p="oa" bindtap="onTogglePanel">{{oaLabel}} <text>⌄</text></view>
+    </view>
+
+    <!-- 学科领域多选面板（长列表，可滚动） -->
+    <view class="panel" wx:if="{{hasResult && recordType==='journal' && openPanel==='subject'}}">
+      <view class="opt {{subjectAll?'on':''}}" data-group="subject" bindtap="onGroupSelectAll">
+        <text>全选</text>
+        <view class="opt-check {{subjectAll?'on':''}}"></view>
+      </view>
+      <scroll-view class="opt-scroll" scroll-y>
+        <view class="opt {{subjectSel[item]?'on':''}}" wx:for="{{subjects}}" wx:key="*this" data-group="subject" data-v="{{item}}" bindtap="onPickOption">
+          <text>{{item}}</text>
+          <view class="opt-check {{subjectSel[item]?'on':''}}"></view>
+        </view>
+        <view wx:if="{{!subjects.length}}" class="opt muted">学科清单加载中…</view>
+      </scroll-view>
+    </view>
+
+    <!-- 期刊分区多选面板 -->
+    <view class="panel" wx:if="{{hasResult && recordType==='journal' && openPanel==='quartile'}}">
+      <view class="opt {{quartileAll?'on':''}}" data-group="quartile" bindtap="onGroupSelectAll">
+        <text>全选</text>
+        <view class="opt-check {{quartileAll?'on':''}}"></view>
+      </view>
+      <view class="opt {{quartileSel[item]?'on':''}}" wx:for="{{quartileOptions}}" wx:key="*this" data-group="quartile" data-v="{{item}}" bindtap="onPickOption">
+        <text>{{item}}</text>
+        <view class="opt-check {{quartileSel[item]?'on':''}}"></view>
+      </view>
+    </view>
+
+    <!-- 开放获取多选面板 -->
+    <view class="panel" wx:if="{{hasResult && recordType==='journal' && openPanel==='oa'}}">
+      <view class="opt {{oaAll?'on':''}}" data-group="oa" bindtap="onGroupSelectAll">
+        <text>全选</text>
+        <view class="opt-check {{oaAll?'on':''}}"></view>
+      </view>
+      <view class="opt {{oaSel[item.key]?'on':''}}" wx:for="{{oaOptions}}" wx:key="key" data-group="oa" data-v="{{item.key}}" bindtap="onPickOption">
+        <text>{{item.label}}</text>
+        <view class="opt-check {{oaSel[item.key]?'on':''}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-head" wx:if="{{loading || list.length || searched}}">
+    <view class="rh-left">
+      <text wx:if="{{loading}}">查询中...</text>
+    </view>
+    <view class="filter-btn" wx:if="{{recordType==='journal'}}" bindtap="onSort" hover-class="tap-soft">
+      <view class="ico ico-sort ico-sm"></view>
+      <text>排序</text>
+    </view>
+  </view>
+
+  <view class="journal-card {{item.isConference?'conference-card':''}}" wx:for="{{pagedList}}" wx:key="journalKey" bindtap="goDetail" data-item="{{item}}" hover-class="tap-soft">
+    <view class="journal-title">{{item.title}}</view>
+    <view class="tag-row">
+      <text
+        class="chip subject-chip {{subj.tone}}"
+        wx:for="{{item.subjectTags}}"
+        wx:for-item="subj"
+        wx:key="text"
+      >{{subj.text}}</text>
+      <text class="chip green" wx:if="{{!item.isConference && item.oa}}">OA</text>
+    </view>
+    <view class="journal-meta" wx:if="{{!item.isConference}}">
+      <view><text class="meta-k">ISSN</text>{{item.issn}}</view>
+      <view><text class="meta-k">eISSN</text>{{item.eissn && item.eissn !== item.issn ? item.eissn : '-'}}</view>
+    </view>
+    <view class="journal-meta conference-meta" wx:else>
+      <view><text class="meta-k">{{item.metaLeftLabel}}</text>{{item.metaLeftValue}}</view>
+    </view>
+    <view class="metric-tags">
+      <text class="metric-chip chip green">{{item.isConference ? '学术会议' : '学术期刊'}}</text>
+      <text
+        wx:for="{{item.metricTags}}"
+        wx:for-item="tag"
+        wx:key="text"
+        class="metric-chip {{tag.tone}}"
+      >{{tag.text}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && searched && !list.length}}" class="empty-block">
+    <view class="empty">未查询到匹配期刊或会议</view>
+  </view>
+
+  <view class="pager" wx:if="{{pageInfo.totalItems > 0}}">
+    <view class="pager-range">第 {{pageInfo.startItem}}-{{pageInfo.endItem}} 条，共 {{pageInfo.totalItems}} 条</view>
+    <view class="pager-row">
+      <view class="pager-btn {{pageInfo.hasPrev ? '' : 'disabled'}}" bindtap="prevPage">上一页</view>
+      <input class="pager-input" type="number" value="{{pageInfo.pageInput}}" bindinput="onPageInput" bindconfirm="jumpPage" confirm-type="done" />
+      <text class="pager-total">/ {{pageInfo.totalPages}} 页</text>
+      <view class="pager-go" bindtap="jumpPage">跳转</view>
+      <view class="pager-btn {{pageInfo.hasNext ? '' : 'disabled'}}" bindtap="nextPage">下一页</view>
+    </view>
+  </view>
+</view>

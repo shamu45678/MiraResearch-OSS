@@ -1,0 +1,31 @@
+<view class="page guide-page">
+  <view class="quick-card">
+    <view class="quick-title">快速上手</view>
+    <view class="step" wx:for="{{quick}}" wx:key="n">
+      <text class="step-no">{{item.n}}.</text>
+      <view class="step-main">
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sec-card" wx:for="{{sections}}" wx:key="key">
+    <view class="sec-head" data-index="{{index}}" bindtap="toggle" hover-class="tap-soft">
+      <view class="sec-main">
+        <view class="sec-title">{{item.title}}</view>
+        <view class="sec-sub">{{item.sub}}</view>
+      </view>
+      <view class="ico ico-chevron ico-sm {{open===index?'rot':''}}"></view>
+    </view>
+    <view class="sec-body" wx:if="{{open===index}}">
+      <view class="sec-desc">{{item.desc}}</view>
+      <view class="sec-go" wx:if="{{item.link}}" data-url="{{item.link}}" catchtap="goLink">去使用 ›</view>
+    </view>
+  </view>
+
+  <view class="tip">
+    <view class="tip-title">小提示</view>
+    <view class="tip-text">使用过程中如有问题，可前往「我的」-「反馈建议」联系我们。</view>
+  </view>
+</view>

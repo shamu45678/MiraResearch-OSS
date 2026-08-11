@@ -1,0 +1,72 @@
+<view class="page detail-page" wx:if="{{j}}">
+  <view class="top-card">
+    <image class="cover" src="{{coverImage}}" mode="aspectFill" lazy-load="true" binderror="onCoverError" />
+    <view class="top-info">
+      <view class="title">{{j.title}}</view>
+      <view class="abbr" wx:if="{{j.showTitleAbbr}}">{{j.abbrUp}}</view>
+      <view class="tag-row">
+        <text class="chip green">{{j.categoryLabel}}</text>
+      </view>
+      <view class="meta">
+        <view class="kv"><text class="k">ISSN</text><text class="v">{{j.issn || '-'}}</text></view>
+        <view class="kv"><text class="k">eISSN</text><text class="v">{{j.eissn && j.eissn !== j.issn ? j.eissn : '-'}}</text></view>
+        <view wx:if="{{j.isDomesticJournal}}" class="kv"><text class="k">主管机构</text><text class="v">{{j.supervisorText}}</text></view>
+        <view wx:if="{{j.isDomesticJournal}}" class="kv"><text class="k">主办机构</text><text class="v">{{j.sponsorText}}</text></view>
+        <view wx:else class="kv"><text class="k">出版商</text><text class="v">{{j.publisherText}}</text></view>
+        <view wx:if="{{!j.isDomesticJournal}}" class="kv"><text class="k">期刊缩写</text><text class="v">{{j.abbrUp || '-'}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card body-card" wx:if="{{!j.isDomesticJournal || years.length || j.categoryDetailsAll.length}}">
+    <block wx:if="{{!j.isDomesticJournal || years.length}}">
+      <view class="block-title">影响因子与分区</view>
+      <view class="thead">
+        <text class="col-year">年份</text><text class="col-if">影响因子</text><text class="col-q">JCR</text>
+      </view>
+      <view class="trow" wx:for="{{years}}" wx:key="year">
+        <text class="t-year col-year">{{item.year}}</text>
+        <text class="t-if col-if">{{item.ifv}}</text>
+        <text class="col-q">{{item.q}}</text>
+      </view>
+      <view wx:if="{{!years.length}}" class="muted center mt16">暂无按年份的指标数据</view>
+    </block>
+
+    <block wx:if="{{!j.isDomesticJournal}}">
+      <view wx:if="{{j.categoryDetails.length}}" class="category-details">
+        <view class="block-title sub">学科分类详情</view>
+        <view class="cat-row" wx:for="{{j.categoryDetails}}" wx:key="name">
+          <view class="cat-main">
+            <text class="cat-name">{{item.name}}</text>
+            <text wx:if="{{item.edition !== '-'}}" class="cat-edition">{{item.edition}}</text>
+          </view>
+          <view class="cat-metric">
+            <text>{{item.quartile}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view wx:if="{{j.categoryDetailsAll.length}}" class="{{years.length ? 'category-details' : ''}}">
+        <view class="block-title {{years.length ? 'sub' : ''}}">学科分类详情</view>
+        <view class="cat-row" wx:for="{{j.categoryDetailsAll}}" wx:key="key">
+          <view class="cat-main">
+            <text class="cat-name">{{item.name}}</text>
+            <text wx:if="{{item.source !== '-'}}" class="cat-edition">{{item.source}}</text>
+          </view>
+          <view wx:if="{{item.quartile !== '-'}}" class="cat-metric">
+            <text>{{item.quartile}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="actionbar">
+    <view class="act-fav {{faved ? 'on' : ''}}" bindtap="onFav"><view class="ico ico-star ico-sm {{faved ? 'on' : ''}}"></view><text>收藏</text></view>
+    <button class="act-share" open-type="share">分享</button>
+  </view>
+  <view class="action-spacer"></view>
+</view>
+
+<view wx:else class="empty">{{loadError || '加载中...'}}</view>

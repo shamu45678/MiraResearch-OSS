@@ -1,0 +1,152 @@
+<view class="page fav-page {{managing ? 'managing' : ''}}">
+  <image class="fav-bg" src="/images/ui/bg-main.jpg" mode="aspectFill" />
+
+  <view class="seg">
+    <view class="seg-item {{mode === 'journal' ? 'active' : ''}}" data-mode="journal" bindtap="switchMode">信息查询</view>
+    <view class="seg-item {{mode === 'citation' ? 'active' : ''}}" data-mode="citation" bindtap="switchMode">文献收藏</view>
+  </view>
+
+  <view wx:if="{{loading && !filtered.length}}" class="muted center mt24">加载中...</view>
+
+  <block wx:if="{{!loading || filtered.length}}">
+    <view class="list-head">
+      <view class="lh-left">
+        <text class="lh-title">{{mode === 'journal' ? '信息查询收藏' : '文献收藏'}}</text>
+        <text class="lh-count"> · {{filtered.length}}</text>
+      </view>
+      <text wx:if="{{filtered.length}}" class="lh-manage" bindtap="toggleManage">{{managing ? '完成' : '管理'}}</text>
+    </view>
+
+    <!-- 信息查询收藏：会议沿用期刊卡片结构，仅替换目录字段。 -->
+    <block wx:if="{{mode === 'journal'}}">
+      <view class="journal-card {{managing && selected[item._id] ? 'sel' : ''}}" wx:for="{{pagedList}}" wx:key="_id" data-item="{{item}}" data-id="{{item._id}}" bindtap="openItem" hover-class="{{managing ? '' : 'tap-soft'}}">
+        <view class="jcard-top">
+          <text class="journal-title">{{item.kind === 'conference' ? item.conf.name : item.j.name}}</text>
+          <view wx:if="{{managing}}" class="check {{selected[item._id] ? 'on' : ''}}" catchtap="toggleSelect" data-id="{{item._id}}"></view>
+          <view wx:else class="fav-star"></view>
+        </view>
+
+        <view wx:if="{{item.kind === 'conference'}}" class="tag-row">
+          <text
+            class="chip subject-chip {{subj.tone}}"
+            wx:for="{{item.conf.subjectTags}}"
+            wx:for-item="subj"
+            wx:key="text"
+          >{{subj.text}}</text>
+        </view>
+        <view wx:elif="{{item.j.subjectTags.length || item.j.oa}}" class="tag-row">
+          <text
+            class="chip subject-chip {{subj.tone}}"
+            wx:for="{{item.j.subjectTags}}"
+            wx:for-item="subj"
+            wx:key="text"
+          >{{subj.text}}</text>
+          <text wx:if="{{item.j.oa}}" class="chip green">OA</text>
+        </view>
+
+        <view wx:if="{{item.kind === 'conference'}}" class="journal-meta conference-meta">
+          <view><text class="meta-k">{{item.conf.metaLeftLabel}}</text>{{item.conf.metaLeftValue}}</view>
+        </view>
+        <view wx:else class="journal-meta">
+          <view><text class="meta-k">ISSN</text>{{item.j.issn || '-'}}</view>
+          <view><text class="meta-k">eISSN</text>{{item.j.eissn && item.j.eissn !== item.j.issn ? item.j.eissn : '-'}}</view>
+        </view>
+
+        <view wx:if="{{item.kind === 'conference'}}" class="metric-tags">
+          <text class="metric-chip chip green">学术会议</text>
+          <text
+            wx:for="{{item.conf.metricTags}}"
+            wx:for-item="tag"
+            wx:key="text"
+            class="metric-chip {{tag.tone}}"
+          >{{tag.text}}</text>
+        </view>
+        <view wx:else class="metric-tags">
+          <text class="metric-chip chip green">学术期刊</text>
+          <text
+            wx:for="{{item.j.metricTags}}"
+            wx:for-item="tag"
+            wx:key="text"
+            class="metric-chip {{tag.tone}}"
+          >{{tag.text}}</text>
+        </view>
+
+        <view class="jcard-foot">
+          <text class="cfav-time">收藏时间：{{item.favDate}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 文献收藏 -->
+    <block wx:else>
+      <view class="ccard {{managing && selected[item._id] ? 'sel' : ''}}" wx:for="{{pagedList}}" wx:key="_id" data-item="{{item}}" data-id="{{item._id}}" bindtap="openItem" hover-class="{{managing ? '' : 'tap-soft'}}">
+        <view class="ccard-top">
+          <text class="ctitle">{{item.c.title}}</text>
+          <view wx:if="{{managing}}" class="check {{selected[item._id] ? 'on' : ''}}" catchtap="toggleSelect" data-id="{{item._id}}"></view>
+          <view wx:else class="fav-star"></view>
+        </view>
+
+        <block wx:if="{{item.c.isPaper}}">
+          <text wx:if="{{item.c.authors}}" class="cauthors">{{item.c.authors}}</text>
+
+          <view wx:if="{{item.c.tags.length}}" class="ctags">
+            <text
+              wx:for="{{item.c.tags}}"
+              wx:for-item="tag"
+              wx:key="text"
+              class="ctag {{tag.tone}}"
+            >{{tag.text}}</text>
+          </view>
+
+          <view wx:if="{{item.c.venue || item.c.journal.name}}" class="venue-card {{item.c.journal.linked ? 'linked' : ''}}" catchtap="openLinkedJournal" data-item="{{item}}">
+            <view class="venue-main">
+              <text class="venue-kind">{{item.c.journal.kindLabel}}</text>
+              <text class="venue-name">{{item.c.journal.name || item.c.venue}}</text>
+            </view>
+          </view>
+
+          <view wx:if="{{item.c.doi}}" class="cdoi"><text class="cdoi-label">DOI：</text>{{item.c.doi}}</view>
+        </block>
+        <view wx:else class="csum" selectable="true">{{item.summary}}</view>
+
+        <view class="ccard-foot">
+          <text class="cfav-time">收藏时间：{{item.favDate}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 未登录 -->
+    <view wx:if="{{loggedOut}}" class="empty-panel">
+      <image class="empty-icon" src="/images/ui/empty-doc.png" mode="aspectFit" />
+      <view class="empty-title">未登录</view>
+      <view class="btn-ghost empty-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{!loading && !filtered.length}}" class="empty-panel">
+      <image class="empty-icon" src="/images/ui/empty-doc.png" mode="aspectFit" />
+      <view class="empty-title">暂无收藏</view>
+      <view class="empty-desc">去使用工具后，可以把常用{{mode === 'journal' ? '信息查询' : '文献'}}收藏在这里</view>
+      <view class="btn-ghost empty-btn" bindtap="goTools">去工具页</view>
+    </view>
+
+    <view class="pager" wx:if="{{filtered.length}}">
+      <view class="pager-range">第 {{pageInfo.startItem}}-{{pageInfo.endItem}} 条，共 {{pageInfo.totalItems}} 条</view>
+      <view class="pager-row">
+        <view class="pager-btn {{pageInfo.hasPrev ? '' : 'disabled'}}" bindtap="prevPage">上一页</view>
+        <input class="pager-input" type="number" value="{{pageInfo.pageInput}}" bindinput="onPageInput" bindconfirm="jumpPage" confirm-type="done" />
+        <text class="pager-total">/ {{pageInfo.totalPages}} 页</text>
+        <view class="pager-go" bindtap="jumpPage">跳转</view>
+        <view class="pager-btn {{pageInfo.hasNext ? '' : 'disabled'}}" bindtap="nextPage">下一页</view>
+      </view>
+    </view>
+
+    <view wx:if="{{managing && filtered.length}}" class="manage-bar">
+      <view class="mb-all" bindtap="toggleSelectAll">{{allSel ? '取消全选' : '全选'}}</view>
+      <view class="mb-actions">
+        <view class="mb-clear" bindtap="clearFavorites">清空全部</view>
+        <view class="mb-del {{selCount ? '' : 'disabled'}}" bindtap="removeSelected">删除选中{{selCount ? '(' + selCount + ')' : ''}}</view>
+      </view>
+    </view>
+  </block>
+</view>

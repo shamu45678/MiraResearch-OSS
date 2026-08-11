@@ -1,0 +1,368 @@
+.journal-page {
+  background: #f7faff;
+}
+
+/* —— 顶部标题 + 历史入口（与文献工具保持一致） —— */
+.top-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 18rpx;
+  padding: 0 6rpx;
+}
+
+.history-link {
+  display: flex;
+  align-items: center;
+  color: #4f5c73;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.history-arrow {
+  margin-left: 8rpx;
+  color: #8390a6;
+  font-size: 38rpx;
+  font-weight: 300;
+  line-height: 0.72;
+}
+
+.query-panel {
+  margin-bottom: 22rpx;
+  padding: 22rpx;
+  border: 1rpx solid #e4eaf5;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-line {
+  display: flex;
+  align-items: center;
+  min-height: 82rpx;
+  padding: 0 10rpx 0 24rpx;
+  border-radius: 999rpx;
+  background: #f6f8fc;
+}
+
+.search-icon {
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 14rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 82rpx;
+  color: var(--ink);
+  font-size: 27rpx;
+}
+
+.ph {
+  color: #a9b3c4;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 62rpx;
+  border-radius: 999rpx;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.catalog-switch {
+  display: flex;
+  margin-top: 18rpx;
+  padding: 6rpx;
+  border-radius: 16rpx;
+  background: #f2f5fa;
+}
+
+.catalog-tab {
+  flex: 1;
+  padding: 13rpx 0;
+  border-radius: 12rpx;
+  color: #718097;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.catalog-tab.on {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 4rpx 14rpx rgba(31, 118, 255, 0.12);
+}
+
+.filters {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.filter {
+  flex: 1;
+  margin-left: 14rpx;
+  padding: 13rpx 0;
+  border-radius: 12rpx;
+  background: #f6f8fc;
+  color: #5f6c82;
+  text-align: center;
+  font-size: 23rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.filter:first-child {
+  margin-left: 0;
+}
+
+/* 选中（有筛选）态：图标/文字变蓝；展开态底色加深 */
+.filter.on {
+  color: var(--primary);
+}
+
+.filter.active {
+  background: #e9f0ff;
+  color: var(--primary);
+}
+
+/* 多选下拉面板 */
+.panel {
+  margin-top: 14rpx;
+  padding: 8rpx 6rpx;
+  border-radius: 14rpx;
+  background: #f6f8fc;
+}
+
+.opt-scroll {
+  max-height: 460rpx;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 18rpx;
+  border-bottom: 1rpx solid #e9eef7;
+  color: #51607a;
+  font-size: 25rpx;
+}
+
+.opt:last-child {
+  border-bottom: none;
+}
+
+.opt.on {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.opt.muted {
+  color: var(--muted);
+  justify-content: center;
+}
+
+.opt-check {
+  width: 30rpx;
+  height: 30rpx;
+  border: 2rpx solid #c4cad8;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.opt-check.on {
+  border-color: var(--primary);
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 20rpx no-repeat;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4rpx 16rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+}
+
+.rh-left {
+  display: flex;
+  align-items: center;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  color: #5f6c82;
+  font-size: 23rpx;
+}
+
+.filter-btn .ico {
+  margin-right: 6rpx;
+}
+
+.journal-card {
+  margin-bottom: 18rpx;
+  padding: 26rpx 26rpx 22rpx;
+  border: 1rpx solid #e4eaf5;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.conference-card {
+  border-color: #e4eaf5;
+}
+
+.journal-title {
+  color: var(--ink);
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.tag-row .chip {
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag-row .subject-chip {
+  max-width: 100%;
+  min-height: 48rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+  background: #fff4e5;
+  color: #9a5a12;
+  line-height: 1.35;
+  text-align: left;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.tag-row .subject-chip.subject-jcr {
+  background: #fff4e5;
+  color: #9a5a12;
+}
+
+.tag-row .subject-chip.subject-pku {
+  background: #ffe2bc;
+  color: #8a4300;
+}
+
+.tag-row .subject-chip.subject-cssci {
+  background: #ffc982;
+  color: #723200;
+}
+
+.journal-meta {
+  display: flex;
+  margin-top: 18rpx;
+  color: #536178;
+  font-size: 23rpx;
+}
+
+.journal-meta view {
+  flex: 1;
+  min-width: 0;
+}
+
+.journal-meta view + view {
+  margin-left: 16rpx;
+}
+
+.meta-k {
+  margin-right: 10rpx;
+  color: var(--muted);
+}
+
+.metric-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.metric-chip {
+  margin-right: 14rpx;
+  margin-bottom: 8rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 9rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.metric-chip.orange {
+  background: var(--orange-tint);
+  color: var(--orange);
+}
+
+.metric-chip.blue {
+  background: #eaf3ff;
+  color: var(--primary);
+}
+
+.metric-chip.gray {
+  background: #eef1f6;
+  color: #6a7689;
+}
+
+.metric-chip.ccf-rank {
+  background: #fff4c2;
+  color: #8a6500;
+}
+
+.conference-meta view {
+  line-height: 1.45;
+  word-break: break-word;
+  text-align: left;
+}
+
+.metric-chip.purple-light {
+  background: #f3eefe;
+  color: #7b57c5;
+}
+
+.metric-chip.purple {
+  background: #eadfff;
+  color: #6338b6;
+}
+
+.metric-chip.purple-deep {
+  background: #ded0ff;
+  color: #4f238f;
+}
+
+.metric-chip.purple-deeper {
+  background: #d2c0fb;
+  color: #41197e;
+}
+
+.metric-chip.purple-deepest {
+  background: #c6b0f8;
+  color: #331263;
+}
+
+.list-end {
+  padding: 18rpx 0 36rpx;
+  color: #a3adbd;
+  text-align: center;
+  font-size: 22rpx;
+}
+
+.empty-block {
+  padding: 40rpx 24rpx;
+}

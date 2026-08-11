@@ -1,0 +1,67 @@
+<view class="profile">
+  <image class="pbg" src="/images/ui/bg-main.jpg" mode="aspectFill" />
+  <view class="phead">
+    <view class="user" wx:if="{{loggedOut}}">
+      <image class="avatar" src="/images/ui/avatar-placeholder.png" mode="aspectFill" />
+      <view class="uinfo">
+        <button class="login-btn" bindtap="onLogin" hover-class="none">微信登录</button>
+      </view>
+    </view>
+    <view class="user" wx:else>
+      <button class="avatar-btn" open-type="chooseAvatar" bindtap="markAvatarPrivacyReason" bindchooseavatar="onChooseAvatar" hover-class="none">
+        <image wx:if="{{profile.avatarUrl}}" class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill" />
+        <image wx:else class="avatar" src="/images/ui/avatar-placeholder.png" mode="aspectFill" />
+      </button>
+      <view class="uinfo" bindtap="focusNickname">
+        <input
+          class="nick-input"
+          type="nickname"
+          value="{{nicknameDraft}}"
+          focus="{{nicknameFocused}}"
+          placeholder="请输入昵称"
+          placeholder-class="nick-ph"
+          confirm-type="done"
+          bindfocus="onNicknameFocus"
+          bindinput="onNicknameInput"
+          bindblur="onNickname"
+          bindconfirm="onNickname"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view class="pbody">
+    <view class="panel tools-panel">
+      <view class="section-title">我的工具</view>
+      <view class="tool-list">
+        <view
+          class="tool-chip {{index ? 'tool-chip-spaced' : ''}}"
+          wx:for="{{shortcuts}}"
+          wx:key="id"
+          bindtap="onGrid"
+          data-id="{{item.id}}"
+          hover-class="tap-soft"
+        >
+          <view class="tool-title">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card list">
+      <view class="lrow" bindtap="openSettings" hover-class="tap-soft">
+        <text class="ltx">设置</text>
+        <view class="ico ico-chevron"></view>
+      </view>
+      <view class="lrow" bindtap="openFeedback" hover-class="tap-soft">
+        <text class="ltx">建议</text>
+        <view class="ico ico-chevron"></view>
+      </view>
+      <view class="lrow" bindtap="openAbout" hover-class="tap-soft">
+        <text class="ltx">关于我们</text>
+        <view class="ico ico-chevron"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<privacy-popup id="privacy" />

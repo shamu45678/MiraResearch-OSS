@@ -1,0 +1,10 @@
+{
+  "name": "miraresearch-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated static web version of MiraResearch.",
+  "scripts": {
+    "sync:data": "node scripts/sync-journals.js",
+    "start": "node server.js"
+  }
+}

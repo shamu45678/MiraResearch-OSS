@@ -1,0 +1,104 @@
+<view class="page citation-page">
+  <view class="top-switch">
+    <view class="history-link" bindtap="goHistory" hover-class="tap-soft">
+      <text>历史</text>
+      <text class="history-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card input-card">
+    <view class="section-title">粘贴文献信息</view>
+    <view class="seg">
+      <view
+        wx:for="{{types}}"
+        wx:key="id"
+        class="seg-item {{type === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTypeChange"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="input-wrap">
+      <textarea
+        class="input"
+        placeholder="粘贴 DOI、标题、BibTeX 或 RIS，可多条一起（DOI 用换行/逗号分隔，标题一行一条），系统将自动解析"
+        placeholder-class="ph"
+        value="{{raw}}"
+        bindinput="onInput"
+        maxlength="10000"
+      />
+      <view class="counter">{{raw.length}}/10000</view>
+    </view>
+
+    <view class="row parse-row">
+      <button class="btn-primary parse-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="generate">
+        {{loading ? '解析中...' : '解析'}}
+      </button>
+      <view class="clear-btn" bindtap="clearInput" hover-class="tap-soft">
+        <view class="ico ico-trash ico-muted ico-sm"></view>
+        <text>清空</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card format-card">
+    <view class="section-title">引用格式</view>
+    <picker class="style-picker" mode="selector" range="{{styleNames}}" value="{{selectedStyleIndex}}" bindchange="onStyleChange">
+      <view class="style-select">
+        <text>{{selectedStyleName}}</text>
+        <view class="select-caret"></view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="card output-card" wx:if="{{items.length}}">
+    <view class="output-head">
+      <view class="section-title">条目输出（{{items.length}}）</view>
+      <view class="copy-link" bindtap="copyAll" hover-class="tap-soft">复制全部</view>
+    </view>
+    <view class="output-list">
+      <view class="output-item" wx:for="{{pagedItems}}" wx:key="cid" wx:for-item="item" wx:for-index="idx">
+        <view class="item-title" wx:if="{{item.title}}">{{pageInfo.startItem + idx}}. {{item.title}}</view>
+        <block wx:for="{{item.results}}" wx:key="styleId" wx:for-item="r">
+          <view class="output-style" wx:if="{{item.results.length > 1}}">{{r.name}}</view>
+          <rich-text class="ref-text" wx:if="{{r.html}}" nodes="{{r.html}}"></rich-text>
+          <view class="ref-text" wx:elif="{{r.text}}" selectable="true" user-select="true">{{r.text}}</view>
+          <view class="ref-err" wx:else>该格式渲染失败：{{r.error}}</view>
+        </block>
+        <view class="item-actions">
+          <view class="item-act" bindtap="onCopy" data-text="{{item.copyText}}" hover-class="tap-soft">复制</view>
+          <view class="item-act item-act-fav {{item.faved ? 'on' : ''}}" bindtap="onFav" data-item="{{item}}" hover-class="tap-soft">
+            <view class="ico ico-star ico-sm {{item.faved ? 'on' : ''}}"></view>
+            <text>收藏</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="output-errors" wx:if="{{errors.length}}">
+      <view class="err-line" wx:for="{{errors}}" wx:key="input">解析失败：{{item.input}}（{{item.error}}）</view>
+    </view>
+    <view class="pager" wx:if="{{items.length}}">
+      <view class="pager-range">第 {{pageInfo.startItem}}-{{pageInfo.endItem}} 条，共 {{pageInfo.totalItems}} 条</view>
+      <view class="pager-row">
+        <view class="pager-btn {{pageInfo.hasPrev ? '' : 'disabled'}}" bindtap="prevPage">上一页</view>
+        <input class="pager-input" type="number" value="{{pageInfo.pageInput}}" bindinput="onPageInput" bindconfirm="jumpPage" confirm-type="done" />
+        <text class="pager-total">/ {{pageInfo.totalPages}} 页</text>
+        <view class="pager-go" bindtap="jumpPage">跳转</view>
+        <view class="pager-btn {{pageInfo.hasNext ? '' : 'disabled'}}" bindtap="nextPage">下一页</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card empty-card" wx:if="{{parsed && !items.length && !loading}}">
+    <view wx:if="{{errMsg}}" class="empty-tip err">解析失败：{{errMsg}}</view>
+    <block wx:elif="{{errors.length}}">
+      <view class="err-line" wx:for="{{errors}}" wx:key="input">解析失败：{{item.input}}（{{item.error}}）</view>
+    </block>
+    <view wx:else class="empty-tip">未解析到有效条目。请检查输入格式，或确认 citationEngine 云函数已部署为最新版本。</view>
+  </view>
+
+  <view class="bottom-actions" wx:if="{{items.length}}">
+    <view class="add-btn" bindtap="clearInput" hover-class="tap-soft">继续添加</view>
+    <view class="export-btn" bindtap="exportResults" hover-class="tap-soft">导出</view>
+  </view>
+</view>

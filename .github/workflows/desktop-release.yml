@@ -1,0 +1,87 @@
+name: Desktop Release
+
+# 构建桌面版安装包（Electron 封装 web/ 静态网页版），并上传到对应 git tag 的
+# GitHub Release：Windows 产出 .exe（NSIS），macOS 产出 .dmg，Linux 产出
+# .AppImage / .deb。手动触发时指定要构建的 tag（如 v1.0.0、v1.0.1）；也支持
+# 未来新打 vX.Y.Z 标签时自动触发。
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: '要构建安装包的 git tag（如 v1.0.1）'
+        required: true
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: dist:win
+          - os: macos-latest
+            script: dist:mac
+          - os: ubuntu-latest
+            script: dist:linux
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - name: Resolve target ref
+        id: target
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "ref=${{ inputs.ref }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 始终从 main 拉取仓库代码：desktop/ 这套 Electron 壳工程随主分支演进，
+      # 历史 tag 里的 web/ 内容由下面的
+      # 没有 desktop/ 目录。真正要打包的历史版本 web/ 内容由下面的
+      # prepare-web.js 单独按 target ref 提取，两者不是同一个 ref。
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Prepare web/ content for ${{ steps.target.outputs.ref }}
+        working-directory: desktop
+        run: node scripts/prepare-web.js ${{ steps.target.outputs.ref }}
+
+      - name: Build installer
+        working-directory: desktop
+        run: npm run ${{ matrix.script }}
+
+      # 每个 runner 只产出自己平台的安装包格式（Windows 只有 .exe，macOS 只有
+      # .dmg，Linux 只有 .AppImage/.deb），所以不能对全部 4 种格式都要求匹配到，
+      # 否则每个 job 都会因为另外几种格式在自己平台上不存在而失败。
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.target.outputs.ref }}
+          fail_on_unmatched_files: false
+          files: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

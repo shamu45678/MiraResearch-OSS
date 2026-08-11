@@ -1,0 +1,132 @@
+.guide-page {
+  background: #f7faff;
+}
+
+/* —— 快速上手：标题 + 三步合并在一张白卡内 —— */
+.quick-card {
+  margin-bottom: 22rpx;
+  padding: 30rpx 28rpx 10rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-title {
+  margin-bottom: 24rpx;
+  color: var(--ink);
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.step {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.step-no {
+  flex: 0 0 auto;
+  margin-right: 14rpx;
+  color: var(--primary);
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.step-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-title {
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.step-desc {
+  margin-top: 6rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+/* —— 详细说明：每项独立白卡（标题 + 副标题 + 右箭头） —— */
+.sec-card {
+  margin-bottom: 18rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx;
+}
+
+.sec-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.sec-title {
+  color: var(--ink);
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.sec-sub {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+}
+
+.sec-head .ico {
+  transition: transform 0.2s ease;
+}
+
+.ico-chevron.rot {
+  transform: rotate(90deg);
+}
+
+.sec-body {
+  padding: 0 26rpx 24rpx;
+}
+
+.sec-desc {
+  color: var(--ink-soft);
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.sec-go {
+  display: inline-block;
+  margin-top: 14rpx;
+  color: var(--primary);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* —— 小提示 —— */
+.tip {
+  margin-top: 22rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 16rpx;
+  background: var(--primary-tint);
+}
+
+.tip-title {
+  color: #2f5293;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+.tip-text {
+  margin-top: 8rpx;
+  color: #5a73b8;
+  font-size: 23rpx;
+  line-height: 1.6;
+}

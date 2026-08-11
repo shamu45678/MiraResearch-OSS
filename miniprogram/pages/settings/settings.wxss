@@ -1,0 +1,70 @@
+.settings-page {
+  background: #f7faff;
+}
+
+.group {
+  margin-bottom: 22rpx;
+  padding: 0 26rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--r);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.s-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.s-item:first-child {
+  border-top: none;
+}
+
+/* 默认引用格式用 picker 包裹，分隔线加在 picker 外层（内层 s-item 作为首子元素无上边框） */
+.style-row {
+  display: block;
+  border-top: 1rpx solid var(--line);
+}
+
+.s-left {
+  display: flex;
+  align-items: center;
+}
+
+.s-left .ico {
+  margin-right: 18rpx;
+}
+
+.s-label {
+  color: var(--ink);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.s-right {
+  display: flex;
+  align-items: center;
+}
+
+.s-value {
+  margin-right: 8rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100rpx;
+  border: 1rpx solid var(--line);
+  border-radius: var(--r);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  color: var(--red);
+  font-size: 28rpx;
+  font-weight: 700;
+}
